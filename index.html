@@ -4,96 +4,461 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AhorraFuel HQ | Oficina central</title>
+<meta name="theme-color" content="#101713">
+<title>AhorraFuel HQ | Centro de operaciones</title>
 <style>
+:root{color-scheme:dark;--bg:#0d1411;--panel:#151f19;--panel2:#1b2921;--line:#2c4033;--muted:#9aafa0;--text:#edf5ef;--green:#70dfa0;--green2:#2b8050;--amber:#f0d48b;--red:#f18d8d}
 *{box-sizing:border-box}
-body{margin:0;background:#101713;color:#edf5ef;font-family:Arial,sans-serif}
-header{padding:24px 20px;background:#17271f;border-bottom:1px solid #31503e}
-header h1{margin:0;color:#6bdb99;font-size:25px}
-header p{color:#a7b9ac;margin:7px 0 0}
-main{max-width:1050px;margin:auto;padding:22px}
-.hero{background:linear-gradient(130deg,#204b36,#14271e);padding:24px;border-radius:18px;margin-bottom:20px}
-.hero h2{margin:0 0 10px;font-size:23px}
-.hero p{color:#c7dfcf;line-height:1.5}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
-.stat,.card,.office{background:#1b2921;border:1px solid #304638;border-radius:14px;padding:17px}
-.stat strong{font-size:25px;display:block;color:#70dfa0}
-.stat span{font-size:12px;color:#aabaae}
-h2.section{font-size:19px;margin:28px 0 14px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{cursor:pointer;text-align:left;color:#edf5ef;width:100%;font-size:15px}
-.card:hover{border-color:#70dfa0;background:#23382a}
-.card .emoji{font-size:27px}
-.card h3{margin:10px 0 5px}
-.card p{color:#aebdb2;font-size:13px;line-height:1.4;margin:0}
-.status{display:inline-block;margin-top:12px;padding:5px 9px;border-radius:20px;background:#443b22;color:#f0d48b;font-size:11px}
-.office{margin-top:20px}
-.office p{color:#b9c9bd;line-height:1.5}
-button.action{background:#287b4b;color:white;border:0;border-radius:9px;padding:12px 16px;font-weight:bold;margin-top:8px}
-#detail{display:none;margin-top:15px;background:#263a2d;padding:17px;border-radius:12px}
-footer{text-align:center;color:#718278;padding:30px;font-size:12px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:420px){.stats{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+body{margin:0;background:radial-gradient(ellipse at top right,#183426 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Arial,sans-serif}
+header{padding:18px max(20px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);background:#111b15eF;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#65db96,#267548);display:grid;place-items:center;color:#092012;font-weight:900;font-size:21px}
+.brand h1{font-size:17px;margin:0;letter-spacing:.08em}
+.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.pill{font-size:12px;border:1px solid var(--line);padding:8px 11px;border-radius:99px;color:var(--muted);white-space:nowrap}
+.pill.ok{color:var(--green);border-color:#326b48}
+.pill.warn{color:var(--amber);border-color:#66562c}
+main{max-width:1180px;margin:auto;padding:26px 20px 50px}
+.hero{padding:25px;border:1px solid #315941;border-radius:20px;background:linear-gradient(120deg,#1d4932,#14271d 72%);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.hero h2{margin:0 0 8px;font-size:clamp(22px,4vw,30px)}
+.hero p{margin:0;color:#c5ddcd;line-height:1.55;max-width:700px}
+.hero small{display:block;color:#9fc4aa;margin-top:14px}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid #43845a;background:#287b4b;color:white;padding:11px 15px;border-radius:10px;font-weight:700}
+.btn.secondary{background:#1b2921;border-color:var(--line);color:var(--text)}
+.btn:disabled{opacity:.55;cursor:wait}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:28px 0 13px}
+.section-head h2{font-size:18px;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.metric,.panel,.agent{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}
+.metric .label{font-size:12px;color:var(--muted)}
+.metric strong{display:block;font-size:clamp(23px,4vw,30px);margin:8px 0 3px;color:var(--green);font-variant-numeric:tabular-nums}
+.metric small{color:var(--muted);font-size:11px}
+.two-col{display:grid;grid-template-columns:1.15fr .85fr;gap:13px}
+.panel h3{margin:0 0 12px;font-size:15px}
+.muted{color:var(--muted)}
+.empty{color:var(--muted);font-size:13px;line-height:1.5;padding:12px;border:1px dashed #385142;border-radius:10px}
+.table-wrap{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:500px}
+th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #293a2f}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em}
+td{color:#e0ebe3}
+tr:last-child td{border-bottom:0}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}
+.tab{border:1px solid var(--line);background:#142019;color:var(--muted);padding:8px 12px;border-radius:9px;font-size:12px}
+.tab.active{background:#244a33;color:var(--green);border-color:#39734b}
+.report{white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto;background:#101914;border:1px solid var(--line);border-radius:11px;padding:15px;color:#d9e8dd;font:12px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
+.agents{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.agent{width:100%;text-align:left;color:var(--text);transition:.15s}
+.agent:hover{border-color:#57966b;transform:translateY(-1px)}
+.agent .emoji{font-size:25px}
+.agent h3{margin:9px 0 5px;font-size:15px}
+.agent p{margin:0;color:var(--muted);font-size:12px;line-height:1.45}
+.tag{display:inline-block;margin-top:12px;font-size:10px;padding:5px 8px;border-radius:20px;background:#423a22;color:var(--amber)}
+.office{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.office p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.foot{padding:25px 10px;text-align:center;color:#718278;font-size:11px}
+#notice{font-size:12px;color:var(--muted);margin-top:9px}
+@media(max-width:760px){
+.metrics{grid-template-columns:repeat(2,1fr)}
+.two-col{grid-template-columns:1fr}
+.agents{grid-template-columns:repeat(2,1fr)}
+.hero{align-items:flex-start;flex-direction:column}
+.office{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:430px){
+main{padding:18px 13px 35px}
+header{padding:12px 14px}
+.pill{font-size:10px}
+.agents{grid-template-columns:1fr}
+.metric{padding:14px}
+}
 </style>
 </head>
 <body>
 <header>
-<h1>AHORRAFUEL HQ</h1>
-<p>Centro de operaciones inteligentes</p>
+  <div class="brand">
+    <div class="logo">AF</div>
+    <div>
+      <h1>AHORRAFUEL HQ</h1>
+      <p>Centro de operaciones inteligentes</p>
+    </div>
+  </div>
+  <div id="connection" class="pill warn">Conectando con SEO Agent…</div>
 </header>
+
 <main>
-<section class="hero">
-<h2>Bienvenido a tu oficina central</h2>
-<p>Desde aquí podrás supervisar los departamentos, revisar informes y controlar los trabajos de los agentes de AhorraFuel.</p>
-<strong>Daniel · Director de AhorraFuel</strong>
-</section>
+  <section class="hero">
+    <div>
+      <h2>Centro de mando</h2>
+      <p>Supervisa el rendimiento orgánico de AhorraFuel, revisa las oportunidades detectadas por el agente y controla cualquier propuesta antes de llevarla a producción.</p>
+      <small>Daniel · Dirección de AhorraFuel</small>
+    </div>
+    <button class="btn" id="refresh">↻ Actualizar datos</button>
+  </section>
 
-<div class="stats">
-<div class="stat"><strong>1</strong><span>Agente SEO instalado</span></div>
-<div class="stat"><strong>6</strong><span>Departamentos diseñados</span></div>
-<div class="stat"><strong>0</strong><span>Agentes autónomos conectados</span></div>
-</div>
+  <div class="section-head">
+    <div>
+      <h2>Rendimiento SEO</h2>
+      <p id="period">Datos del último informe de Google Search Console</p>
+    </div>
+  </div>
 
-<h2 class="section">Tu despacho de dirección</h2>
-<section class="office">
-<h3>👑 Despacho del director</h3>
-<p>Tu centro de mando. Aquí podrás revisar las propuestas, supervisar los agentes y aprobar los cambios antes de publicarlos.</p>
-<button class="action" onclick="showOffice()">Entrar en mi despacho</button>
-<div id="detail"></div>
-</section>
+  <section class="metrics">
+    <div class="metric">
+      <span class="label">Clics</span>
+      <strong id="clicks">—</strong>
+      <small id="clicksNote">Último periodo</small>
+    </div>
+    <div class="metric">
+      <span class="label">Impresiones</span>
+      <strong id="impressions">—</strong>
+      <small id="impressionsNote">Último periodo</small>
+    </div>
+    <div class="metric">
+      <span class="label">CTR</span>
+      <strong id="ctr">—</strong>
+      <small>Porcentaje de clics</small>
+    </div>
+    <div class="metric">
+      <span class="label">Posición media</span>
+      <strong id="position">—</strong>
+      <small>Cuando esté disponible en el informe</small>
+    </div>
+  </section>
 
-<h2 class="section">Departamentos de AhorraFuel</h2>
-<div class="grid" id="agents"></div>
+  <div class="section-head">
+    <div>
+      <h2>Oportunidades SEO</h2>
+      <p>Páginas y consultas que el agente ha identificado para revisión.</p>
+    </div>
+  </div>
+
+  <section class="two-col">
+    <div class="panel">
+      <h3>Páginas con oportunidad</h3>
+      <div id="pages" class="empty">Esperando datos…</div>
+    </div>
+    <div class="panel">
+      <h3>Consultas de búsqueda</h3>
+      <div id="queries" class="empty">Esperando datos…</div>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <div>
+      <h2>Informes del agente</h2>
+      <p id="updated">Última actualización: pendiente</p>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div class="tabs" id="reportTabs"></div>
+    <div id="reportContent" class="empty">No hay informes cargados.</div>
+  </section>
+
+  <div class="section-head">
+    <div>
+      <h2>Despacho de dirección</h2>
+      <p>Control y aprobación humana antes de cualquier cambio.</p>
+    </div>
+  </div>
+
+  <section class="panel office">
+    <div>
+      <h3 style="margin:0">Aprobaciones y seguridad</h3>
+      <p>La publicación automática está desactivada. Los informes son de solo lectura y las modificaciones de la web requieren tu aprobación.</p>
+    </div>
+    <span class="pill ok">Aprobación obligatoria</span>
+  </section>
+
+  <div class="section-head">
+    <div>
+      <h2>Departamentos de AhorraFuel</h2>
+      <p>Áreas de trabajo de la oficina central.</p>
+    </div>
+  </div>
+
+  <section class="agents" id="agents"></section>
+  <div id="notice"></div>
 </main>
-<footer>AHORRAFUEL HQ · Oficina virtual · Versión inicial</footer>
+
+<footer class="foot">AHORRAFUEL HQ · Oficina central · Datos sincronizados desde GitHub Actions</footer>
 
 <script>
+const $ = id => document.getElementById(id);
+
+const fmt = n =>
+  n == null || n === ''
+    ? '—'
+    : Number(n).toLocaleString('es-ES');
+
+const pct = n =>
+  n == null || n === ''
+    ? '—'
+    : (Number(n)*100).toLocaleString('es-ES',{maximumFractionDigits:2})+'%';
+
+const safe = v =>
+  String(v ?? '').replace(/[&<>"']/g,c=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  }[c]));
+
+let currentReports = [];
+
+function findArray(data, hints) {
+  if (Array.isArray(data)) return data;
+  if (!data || typeof data !== 'object') return [];
+
+  for (const [k,v] of Object.entries(data)) {
+    if (hints.some(h=>k.toLowerCase().includes(h)) && Array.isArray(v)) return v;
+  }
+
+  for (const v of Object.values(data)) {
+    if (Array.isArray(v)) return v;
+  }
+
+  return [];
+}
+
+function pick(obj, keys) {
+  if (!obj || typeof obj !== 'object') return '';
+
+  const entries = Object.entries(obj);
+
+  for (const key of keys) {
+    const found = entries.find(([k,v])=>
+      k.toLowerCase()===key &&
+      (typeof v==='string'||typeof v==='number')
+    );
+    if(found) return found[1];
+  }
+
+  for (const key of keys) {
+    const found = entries.find(([k,v])=>
+      k.toLowerCase().includes(key) &&
+      (typeof v==='string'||typeof v==='number')
+    );
+    if(found) return found[1];
+  }
+
+  return '';
+}
+
+function renderTable(items, kind) {
+  if (!items.length) {
+    return '<div class="empty">El informe no contiene elementos en este apartado.</div>';
+  }
+
+  const rows = items.slice(0,12).map((item,i)=>{
+    const name = pick(
+      item,
+      kind==='pages'
+        ? ['url','page','pagina','title','path','name']
+        : ['query','consulta','keyword','term','name']
+    );
+
+    const impressions = pick(item,['impressions','impresiones']);
+    const clicks = pick(item,['clicks','clics']);
+    const position = pick(item,['position','posicion','averageposition']);
+    const score = pick(item,['score','priority','prioridad']);
+
+    return `<tr>
+      <td>${safe(name || (typeof item==='string'?item:`Elemento ${i+1}`))}</td>
+      <td>${safe(fmt(impressions))}</td>
+      <td>${safe(fmt(clicks))}</td>
+      <td>${safe(position!==''?position:score!==''?score:'—')}</td>
+    </tr>`;
+  }).join('');
+
+  return `<div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>${kind==='pages'?'Página':'Consulta'}</th>
+          <th>Impresiones</th>
+          <th>Clics</th>
+          <th>${kind==='pages'?'Posición / score':'Posición'}</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>`;
+}
+
+function parseMarkdownSummary(markdown) {
+  const result={};
+
+  const rows=markdown.match(
+    /\|\s*(Clics|Impresiones|CTR diario agregado|Posición media)\s*\|([^|\n]*)\|([^|\n]*)\|/gi
+  )||[];
+
+  for(const row of rows){
+    const m=row.match(/\|\s*([^|]+)\|([^|]+)\|([^|]+)\|/);
+    if(!m) continue;
+
+    const key=m[1].trim().toLowerCase();
+    const val=m[2].trim().replace('%','').replace(',','.');
+
+    if(key==='clics') result.clicks=Number(val);
+    if(key==='impresiones') result.impressions=Number(val);
+    if(key.includes('ctr')) result.ctr=Number(val)/100;
+    if(key.includes('posición')) result.averagePosition=Number(val.replace(',','.'));
+  }
+
+  return result;
+}
+
+function renderReports(reports) {
+  currentReports=Array.isArray(reports)?reports:[];
+
+  const tabs=$('reportTabs');
+  tabs.innerHTML='';
+
+  if(!currentReports.length){
+    $('reportContent').className='empty';
+    $('reportContent').textContent='No hay informes disponibles.';
+    return;
+  }
+
+  currentReports.forEach((r,i)=>{
+    const b=document.createElement('button');
+    b.className='tab'+(i===0?' active':'');
+    b.textContent=r.name||`Informe ${i+1}`;
+    b.onclick=()=>showReport(i);
+    tabs.appendChild(b);
+  });
+
+  showReport(0);
+}
+
+function showReport(i) {
+  document.querySelectorAll('.tab').forEach((b,j)=>
+    b.classList.toggle('active',i===j)
+  );
+
+  const r=currentReports[i];
+  const content=r.content || JSON.stringify(r.data ?? r,null,2);
+
+  $('reportContent').className='report';
+  $('reportContent').textContent=content;
+}
+
+async function loadReport() {
+  const btn=$('refresh');
+  btn.disabled=true;
+  btn.textContent='Actualizando…';
+  $('notice').textContent='';
+
+  try {
+    const response=await fetch('/api/seo-report',{cache:'no-store'});
+
+    if(!response.ok) {
+      throw new Error(`El servidor respondió ${response.status}`);
+    }
+
+    const data=await response.json();
+
+    $('connection').textContent='SEO Agent conectado';
+    $('connection').className='pill ok';
+
+    $('updated').textContent='Última actualización: '+
+      (data.lastUpdate
+        ? new Date(data.lastUpdate).toLocaleString('es-ES')
+        : 'sin fecha'
+      );
+
+    const markdown=data.reports?.find(
+      r=>r.name==='informe-seo-v2.md'
+    )?.content || '';
+
+    const derived=parseMarkdownSummary(markdown);
+    const summary={...derived,...(data.summary||{})};
+
+    for(const k of ['clicks','impressions','ctr','averagePosition']) {
+      if(summary[k]==null) summary[k]=derived[k]??null;
+    }
+
+    $('clicks').textContent=fmt(summary.clicks);
+    $('impressions').textContent=fmt(summary.impressions);
+
+    $('ctr').textContent=summary.ctr==null
+      ? '—'
+      : (Number(summary.ctr)<=1
+          ? pct(summary.ctr)
+          : Number(summary.ctr).toLocaleString('es-ES')+'%'
+        );
+
+    $('position').textContent=summary.averagePosition==null
+      ? '—'
+      : Number(summary.averagePosition).toLocaleString('es-ES',{maximumFractionDigits:2});
+
+    const period=markdown.match(/Periodo actual:\s*([^\n]+)/i);
+
+    if(period) {
+      $('period').textContent='Periodo actual: '+period[1];
+    }
+
+    const pageReport=data.reports?.find(
+      r=>r.name==='oportunidades-paginas.json'
+    );
+
+    const queryReport=data.reports?.find(
+      r=>r.name==='consultas-oportunidad.json'
+    );
+
+    $('pages').className='';
+    $('pages').innerHTML=renderTable(
+      findArray(pageReport?.data,['pages','paginas','opportunities','oportunidades']),
+      'pages'
+    );
+
+    $('queries').className='';
+    $('queries').innerHTML=renderTable(
+      findArray(queryReport?.data,['queries','consultas','keywords']),
+      'queries'
+    );
+
+    renderReports(data.reports||[]);
+
+    if(data.approvals?.automaticPublishing===false) {
+      $('notice').textContent='Seguridad activa: el agente no publica cambios automáticamente.';
+    }
+
+  } catch(error) {
+    $('connection').textContent='No se pudo conectar';
+    $('connection').className='pill warn';
+    $('notice').textContent='Error cargando el informe: '+error.message+'. Comprueba que /api/seo-report está disponible.';
+  } finally {
+    btn.disabled=false;
+    btn.textContent='↻ Actualizar datos';
+  }
+}
+
 const agents=[
-["🧠","Director SEO","Coordina las tareas y prioridades SEO."],
-["🔎","Investigación","Analiza Google y detecta oportunidades."],
-["✍️","Contenido","Prepara textos, títulos y descripciones."],
-["💻","Desarrollo","Prepara y revisa cambios de código."],
-["📊","Analítica","Estudia clics, impresiones y resultados."],
-["📱","Marketing","Planifica campañas y contenido social."]
+ ['🧠','Dirección SEO','Coordina tareas y prioridades SEO.','Conectado'],
+ ['🔎','Investigación','Analiza Google y detecta oportunidades.','Conectado'],
+ ['✍️','Contenido','Prepara textos, títulos y descripciones.','En planificación'],
+ ['💻','Desarrollo','Prepara y revisa cambios de código.','En planificación'],
+ ['📊','Analítica','Estudia clics, impresiones y resultados.','Conectado'],
+ ['📱','Marketing','Planifica campañas y contenido social.','En planificación']
 ];
-const container=document.getElementById("agents");
-agents.forEach((a,i)=>{
-const card=document.createElement("button");
-card.className="card";
-card.innerHTML=`<div class="emoji">${a[0]}</div><h3>${a[1]}</h3><p>${a[2]}</p><span class="status">Pendiente de conexión</span>`;
-card.onclick=()=>showAgent(i);
-container.appendChild(card);
-});
-function showAgent(i){
-const d=document.getElementById("detail");
-d.style.display="block";
-d.innerHTML=`<h3>${agents[i][0]} ${agents[i][1]}</h3><p>${agents[i][2]}</p><p>Estado: pendiente de conexión con herramientas reales.</p>`;
-}
-function showOffice(){
-const d=document.getElementById("detail");
-d.style.display="block";
-d.innerHTML="<h3>Tu despacho de dirección</h3><p>Desde aquí podrás supervisar informes, revisar tareas y aprobar cambios. La conexión con GitHub y los agentes se añadirá en la siguiente fase.</p>";
-}
+
+$('agents').innerHTML=agents.map(a=>`
+  <article class="agent">
+    <div class="emoji">${a[0]}</div>
+    <h3>${a[1]}</h3>
+    <p>${a[2]}</p>
+    <span class="tag">${a[3]}</span>
+  </article>
+`).join('');
+
+$('refresh').addEventListener('click',loadReport);
+loadReport();
 </script>
 </body>
 </html>
