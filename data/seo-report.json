@@ -1,0 +1,18 @@
+{
+  "project": "AhorraFuel",
+  "agent": "SEO Agent 2.0",
+  "status": "connected_pending",
+  "lastUpdate": null,
+  "summary": {
+    "clicks": 0,
+    "impressions": 0,
+    "ctr": 0,
+    "averagePosition": 0
+  },
+  "reports": [],
+  "proposals": [],
+  "approvals": {
+    "required": true,
+    "automaticPublishing": false
+  }
+}
