@@ -189,10 +189,11 @@ header{padding:12px 14px}
 <script>
 const $ = id => document.getElementById(id);
 
-const fmt = n =>
-  n == null || n === ''
-    ? '—'
-    : Number(n).toLocaleString('es-ES');
+const fmt = n => {
+  if (n === null || n === undefined || n === '') return '—';
+  const value = typeof n === 'number' ? n : Number(String(n).trim().replace(/\./g, '').replace(',', '.'));
+  return Number.isFinite(value) ? value.toLocaleString('es-ES') : '—';
+};
 
 const pct = n =>
   n == null || n === ''
@@ -291,23 +292,40 @@ function renderTable(items, kind) {
 }
 
 function parseMarkdownSummary(markdown) {
-  const result={};
+  const result = {};
 
-  const rows=markdown.match(
-    /\|\s*(Clics|Impresiones|CTR diario agregado|Posición media)\s*\|([^|\n]*)\|([^|\n]*)\|/gi
-  )||[];
+  function numberFromCell(value) {
+    if (value == null) return null;
+    let s = String(value).trim().replace(/%/g, '').replace(/\s/g, '');
+    if (!s) return null;
 
-  for(const row of rows){
-    const m=row.match(/\|\s*([^|]+)\|([^|]+)\|([^|]+)\|/);
-    if(!m) continue;
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) {
+      s = s.replace(/\./g, '').replace(',', '.');
+    } else {
+      s = s.replace(',', '.');
+    }
 
-    const key=m[1].trim().toLowerCase();
-    const val=m[2].trim().replace('%','').replace(',','.');
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  }
 
-    if(key==='clics') result.clicks=Number(val);
-    if(key==='impresiones') result.impressions=Number(val);
-    if(key.includes('ctr')) result.ctr=Number(val)/100;
-    if(key.includes('posición')) result.averagePosition=Number(val.replace(',','.'));
+  for (const rawLine of String(markdown || '').split(/\r?\n/)) {
+    const cells = rawLine.split('|').map(cell => cell.trim()).filter(Boolean);
+    if (cells.length < 3) continue;
+
+    const label = cells[0].toLowerCase();
+    const currentValue = cells[1];
+
+    if (label === 'clics') {
+      result.clicks = numberFromCell(currentValue);
+    } else if (label === 'impresiones') {
+      result.impressions = numberFromCell(currentValue);
+    } else if (label.includes('ctr')) {
+      const n = numberFromCell(currentValue);
+      if (n !== null) result.ctr = n / 100;
+    } else if (label.includes('posición media') || label.includes('posicion media')) {
+      result.averagePosition = numberFromCell(currentValue);
+    }
   }
 
   return result;
@@ -377,10 +395,13 @@ async function loadReport() {
     )?.content || '';
 
     const derived=parseMarkdownSummary(markdown);
-    const summary={...derived,...(data.summary||{})};
+    const summary={};
 
     for(const k of ['clicks','impressions','ctr','averagePosition']) {
-      if(summary[k]==null) summary[k]=derived[k]??null;
+      const fromJson = data.summary?.[k];
+      summary[k] = fromJson !== null && fromJson !== undefined && Number.isFinite(Number(fromJson))
+        ? Number(fromJson)
+        : (derived[k] ?? null);
     }
 
     $('clicks').textContent=fmt(summary.clicks);
