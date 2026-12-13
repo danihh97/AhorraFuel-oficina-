@@ -1,9 +1,49 @@
 {
   "project": "AhorraFuel",
   "agent": "Marketing Agent",
-  "status": "waiting_for_generator",
-  "lastUpdate": null,
+  "status": "proposals_ready_for_review",
+  "lastUpdate": "2026-12-13T21:30:00+00:00",
   "approvalRequired": true,
   "automaticPublishing": false,
-  "proposals": []
+  "proposals": [
+    {
+      "id": "mkt-20261213-sevilla-tiktok-01",
+      "platform": "TikTok",
+      "format": "Vídeo vertical 9:16",
+      "status": "pending",
+      "title": "Sevilla: compara antes de repostar",
+      "city": "Sevilla",
+      "createdAt": "13/12/2026",
+      "caption": "¿Sigues echando combustible en la primera gasolinera que encuentras? En Sevilla puedes comparar precios antes de salir. Entra en AhorraFuel.es, elige tu combustible y encuentra opciones más económicas. ¡Guárdalo para tu próximo repostaje!",
+      "hashtags": ["#AhorraFuel", "#Sevilla", "#Gasolina", "#Diesel", "#Ahorrar", "#GasolinerasBaratas"],
+      "reason": "Sevilla se selecciona como primera ciudad porque un vídeo anterior sobre diésel fue el mejor resultado histórico registrado en Metricool: 13.595 visualizaciones, 96 me gusta, 5 comentarios y 23 compartidos. La nueva pieza reutiliza el tema ganador, pero no incluye precios concretos porque todavía no se ha verificado un ranking actualizado de Sevilla para esta propuesta.",
+      "script": [
+        {"time": "0-3 s", "voice": "¿Vas a repostar en Sevilla? No pagues de más sin comparar."},
+        {"time": "3-9 s", "voice": "En AhorraFuel puedes comparar gasolina 95, 98 y diésel por precio."},
+        {"time": "9-14 s", "voice": "Mira las opciones de tu zona y decide dónde te compensa repostar."},
+        {"time": "14-18 s", "voice": "Entra gratis en AhorraFuel.es. ¡Compara y ahorra!"}
+      ],
+      "visualDirection": "Vídeo vertical rápido. Abrir con un mapa o rótulo de Sevilla; mostrar una grabación real de la web buscando Sevilla y cambiando entre combustibles; cerrar con el logotipo y AhorraFuel.es. Voz en español de España, subtítulos grandes y ritmo ágil.",
+      "publicationNote": "Propuesta pendiente de revisión. Antes de producir la versión final con precios, consultar el ranking actualizado de Sevilla en AhorraFuel. No publicar ni programar automáticamente."
+    },
+    {
+      "id": "mkt-20261213-sevilla-instagram-01",
+      "platform": "Instagram",
+      "format": "Reel 9:16",
+      "status": "pending",
+      "title": "Sevilla: encuentra dónde repostar mejor",
+      "city": "Sevilla",
+      "createdAt": "13/12/2026",
+      "caption": "Antes de repostar en Sevilla, compara. ⛽ En AhorraFuel puedes consultar gasolina 95, 98 y diésel y localizar opciones más económicas. Gratis y sin registro. Entra en AhorraFuel.es.",
+      "hashtags": ["#AhorraFuel", "#Sevilla", "#Repostar", "#Ahorro", "#Gasolina", "#Diesel"],
+      "reason": "Adaptación del tema con mejor rendimiento histórico de TikTok para probar el mismo mensaje en Reels. Se mantiene sin cifras de precios hasta verificar los datos actuales.",
+      "script": [
+        {"time": "0-3 s", "voice": "Sevilla, ¿has comparado antes de repostar?"},
+        {"time": "3-10 s", "voice": "AhorraFuel te ayuda a comparar gasolina y diésel por precio."},
+        {"time": "10-15 s", "voice": "Entra gratis, busca tu zona y encuentra opciones para ahorrar."}
+      ],
+      "visualDirection": "Reel vertical reutilizando la grabación de pantalla de TikTok, con portada propia para Instagram y subtítulos adaptados.",
+      "publicationNote": "Propuesta pendiente de revisión. No publicar ni programar automáticamente."
+    }
+  ]
 }
