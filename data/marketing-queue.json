@@ -1,0 +1,9 @@
+{
+  "project": "AhorraFuel",
+  "agent": "Marketing Agent",
+  "status": "waiting_for_generator",
+  "lastUpdate": null,
+  "approvalRequired": true,
+  "automaticPublishing": false,
+  "proposals": []
+}
