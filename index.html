@@ -3,218 +3,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101713">
-<title>AhorraFuel HQ | Centro de operaciones</title>
+<meta name="theme-color" content="#0b1210">
+<title>AhorraFuel HQ | Oficina virtual</title>
 <style>
-:root{color-scheme:dark;--bg:#0d1411;--panel:#151f19;--line:#2c4033;--muted:#9aafa0;--text:#edf5ef;--green:#70dfa0;--amber:#f0d48b}
+:root{--bg:#0b1210;--ink:#e8f3ea;--g:#70dfa0;--r:#ff6b5e;--a:#f0d48b;--m:#98ab9e;--p:#111b15;--l:#2c4033}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top right,#183426 0,transparent 35%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Arial,sans-serif}
-header{padding:14px max(16px,calc((100vw - 1180px)/2));border-bottom:1px solid var(--line);background:#111b15ed;position:sticky;top:0;z-index:5;backdrop-filter:blur(14px);display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#65db96,#267548);display:grid;place-items:center;color:#092012;font-weight:900;font-size:21px}.brand h1{font-size:16px;margin:0;letter-spacing:.08em}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px}
-.pill{font-size:11px;border:1px solid var(--line);padding:8px 10px;border-radius:99px;color:var(--muted);white-space:nowrap}.pill.ok{color:var(--green);border-color:#326b48}.pill.warn{color:var(--amber);border-color:#66562c}
-main{max-width:1180px;margin:auto;padding:24px 18px 48px}
-.hero{padding:25px;border:1px solid #315941;border-radius:20px;background:linear-gradient(120deg,#1d4932,#14271d 72%);display:flex;justify-content:space-between;align-items:center;gap:18px}.hero h2{margin:0 0 8px;font-size:clamp(23px,4vw,30px)}.hero p{margin:0;color:#c5ddcd;line-height:1.55;max-width:720px}.hero small{display:block;color:#9fc4aa;margin-top:12px}
-button{font:inherit;cursor:pointer}.btn{border:1px solid #43845a;background:#287b4b;color:white;padding:10px 14px;border-radius:10px;font-weight:700}.btn:disabled{opacity:.55}
-.nav{display:flex;gap:8px;overflow:auto;padding:15px 0 4px;margin-bottom:12px}.nav button{flex:0 0 auto;border:1px solid var(--line);background:#142019;color:var(--muted);padding:10px 14px;border-radius:10px;font-size:13px}.nav button.active{background:#244a33;color:var(--green);border-color:#39734b}
-.view{display:none}.view.active{display:block}.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:25px 0 13px}.section-head h2{font-size:20px;margin:0}.section-head p{font-size:12px;color:var(--muted);margin:5px 0 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card,.panel,.metric{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:17px}.card{color:var(--text);text-align:left;min-height:145px}.card:hover{border-color:#57966b;transform:translateY(-1px)}.card .emoji{font-size:25px}.card h3{margin:10px 0 5px;font-size:16px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.tag{display:inline-block;margin-top:12px;font-size:10px;padding:5px 8px;border-radius:20px;background:#423a22;color:var(--amber)}
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.metric .label{font-size:12px;color:var(--muted)}.metric strong{display:block;font-size:clamp(23px,4vw,30px);margin:8px 0 3px;color:var(--green);font-variant-numeric:tabular-nums}.metric small{color:var(--muted);font-size:11px}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}.panel h3{margin:0 0 12px;font-size:15px}.empty{color:var(--muted);font-size:13px;line-height:1.5;padding:12px;border:1px dashed #385142;border-radius:10px}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:500px}th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #293a2f}th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase}td{color:#e0ebe3}tr:last-child td{border-bottom:0}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 12px}.tab{border:1px solid var(--line);background:#142019;color:var(--muted);padding:8px 12px;border-radius:9px;font-size:12px}.tab.active{background:#244a33;color:var(--green);border-color:#39734b}.report{white-space:pre-wrap;overflow-wrap:anywhere;max-height:520px;overflow:auto;background:#101914;border:1px solid var(--line);border-radius:11px;padding:15px;color:#d9e8dd;font:12px/1.6 ui-monospace,monospace}
-.office{display:flex;align-items:center;justify-content:space-between;gap:16px}.office p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
-.foot{padding:25px 10px;text-align:center;color:#718278;font-size:11px}#notice{font-size:12px;color:var(--muted);margin-top:10px}
-@media(max-width:760px){.metrics{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.hero{align-items:flex-start;flex-direction:column}.office{align-items:flex-start;flex-direction:column}}
-@media(max-width:430px){main{padding:17px 13px 35px}header{padding:11px 13px}.grid{grid-template-columns:1fr}.metric{padding:14px}.pill{font-size:10px}}
+body{margin:0;background:radial-gradient(ellipse at 70% 0,#16301f 0,transparent 45%),var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Arial,sans-serif}
+header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--l);background:#0e1712}
+.logo{width:38px;height:38px;border-radius:9px;background:linear-gradient(145deg,#65db96,#267548);display:grid;place-items:center;color:#092012;font-weight:900;font-size:18px}
+header h1{font:700 17px system-ui,sans-serif;letter-spacing:.16em;margin:0;flex:1}
+.pill{font-size:11px;border:1px solid var(--l);padding:6px 10px;border-radius:99px;color:var(--m);white-space:nowrap}.pill.ok{color:var(--g);border-color:#326b48}.pill.warn{color:var(--a);border-color:#66562c}
+.btn{font:inherit;cursor:pointer;border:1px solid #43845a;background:#287b4b;color:#fff;padding:8px 12px;border-radius:8px;font-weight:600;text-decoration:none}.btn.alt{background:none;color:var(--g)}.btn:disabled{opacity:.55}
+.sw{overflow-x:auto;padding:14px 10px}
+.stage{position:relative;min-width:680px;max-width:1100px;margin:auto;border:2px solid var(--l);border-radius:10px;background:radial-gradient(circle at 50% 35%,#16304a,#070c11);overflow:hidden}
+canvas{display:block;width:100%;height:auto;}
+.stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#0000 55%,#000a 100%)}
+.lb{position:absolute;transform:translate(-50%,-100%);background:none;border:0;padding:0;cursor:pointer;font:600 11px/1 system-ui,-apple-system,sans-serif;letter-spacing:.05em;color:#fff;text-align:center;white-space:nowrap;filter:drop-shadow(0 3px 5px #0009)}
+.lb b{display:block;background:#0c1511e0;border:1px solid #3a5545;border-radius:7px 7px 0 0;padding:4px 9px;font-weight:700}
+.lb i{display:block;font-style:normal;font-weight:600;font-size:10px;padding:3px 9px;background:#14301f;color:var(--g);border:1px solid #2f6a46;border-top:0;border-radius:0 0 7px 7px}.lb.lo i{border-top:1px solid #2f6a46;border-radius:7px}
+.lb.r i{background:#3a1512;color:#ff9086;border:1px dashed var(--r);animation:bl 1.6s infinite}
+.lb.m i{background:#232b27;color:#a5b6aa;border-color:#3a4a41}.lb.a i{background:#33290f;color:var(--a);border-color:#66562c}
+.lb.lo{transform:translate(-50%,8px)}.lb.lo b{display:none}
+.lb i::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:5px;vertical-align:1px}.lb i[hidden]{display:none}
+.lb:hover b,.lb:focus-visible b{border-color:var(--g)}.lb:focus-visible{outline:2px solid #fff}
+@keyframes bl{50%{border-color:transparent}}
+@media(prefers-reduced-motion:reduce){.lb.r i{animation:none}.dr{transition:none}}
+.chat,.dash{position:absolute;background:#0b1a2ee6;border:1px solid #4a7aa8;border-radius:6px;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;color:#cfe8ff}
+.chat{left:1%;top:2%;width:38%;max-width:270px;padding:6px}
+.chat h2{margin:0 0 4px;font:inherit;color:#7fb4e6;border-bottom:1px solid #2f5173}
+#log{height:78px;overflow:auto;font-size:12px}#log div{margin-bottom:2px}#log b{color:#9be7b5;font-weight:400}
+.chat form{display:flex;gap:4px;margin-top:4px}.chat input{flex:1;min-width:0;background:#07111d;border:1px solid #2f5173;color:#fff;font:inherit;padding:2px 5px}.chat button{background:#1f4a73;color:#fff;border:0;cursor:pointer}
+.dash{right:1%;bottom:2%;padding:8px 12px;min-width:190px}
+.dash h2{margin:0 0 4px;font:inherit;color:#7fb4e6;border-bottom:1px solid #2f5173}.dash div{display:flex;justify-content:space-between;gap:16px}.dash strong{font-weight:400;color:#9be7b5}
+.hint{max-width:1100px;margin:0 auto 20px;padding:0 12px;color:var(--m);font-size:12px;text-align:center}
+.dr{position:fixed;right:0;top:0;bottom:0;width:min(390px,100%);background:var(--p);border-left:1px solid var(--l);transform:translateX(105%);transition:transform .2s;padding:18px;overflow:auto;z-index:9}.dr.on{transform:none}
+.dr h2{margin:0 0 4px;font:700 20px system-ui,sans-serif;letter-spacing:.08em}.dr .x{position:absolute;right:12px;top:12px}
+.ms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.ms div{border:1px solid var(--l);border-radius:8px;padding:8px;background:#0d1611}.ms span{display:block;color:var(--m);font-size:11px}.ms strong{font-size:19px;color:var(--g)}
+.dr ul{padding-left:18px;margin:6px 0 16px;color:#d4e4d8;overflow-wrap:anywhere}.dr p{color:#c5ddcd;margin:8px 0}
 </style>
 </head>
 <body>
 <header>
- <div class="brand"><div class="logo">AF</div><div><h1>AHORRAFUEL HQ</h1><p>Centro de operaciones inteligentes</p></div></div>
- <div id="connection" class="pill warn">Conectando…</div>
+ <div class="logo">AF</div><h1>AHORRAFUEL HQ · OFICINA VIRTUAL</h1>
+ <span id="conn" class="pill warn">Conectando…</span>
+ <button class="btn" id="rf">↻ Actualizar</button><a class="btn alt" href="panel.html">Panel detallado</a>
 </header>
-<main>
- <section class="hero">
-  <div><h2>Centro de mando</h2><p>Bienvenido a la oficina central de AhorraFuel. Desde aquí puedes entrar en cada departamento, revisar su trabajo y supervisar las decisiones importantes.</p><small>Dirección · AhorraFuel</small></div>
-  <button class="btn" id="refresh">↻ Actualizar datos</button>
- </section>
-
- <nav class="nav" aria-label="Departamentos">
-  <button class="active" data-view="inicio">⌂ Inicio</button>
-  <button data-view="seo">⌕ SEO</button>
-  <button data-view="analitica">▥ Analítica</button>
-  <button data-view="direccion">▣ Dirección</button>
-  <button data-view="marketing">📱 Marketing</button>
- </nav>
-
- <section id="inicio" class="view active">
-  <div class="section-head"><div><h2>Departamentos</h2><p>Selecciona un área para consultar su información.</p></div></div>
-  <div class="grid">
-   <button class="card" data-open="seo"><div class="emoji">🔎</div><h3>SEO</h3><p>Posicionamiento, oportunidades, consultas y auditorías del sitio.</p><span class="tag">SEO Agent conectado</span></button>
-   <button class="card" data-open="analitica"><div class="emoji">📊</div><h3>Analítica</h3><p>Tráfico orgánico, clics, impresiones, CTR y evolución.</p><span class="tag">Datos de Search Console</span></button>
-   <button class="card" data-open="direccion"><div class="emoji">🧭</div><h3>Dirección</h3><p>Supervisión, propuestas y aprobaciones antes de publicar cambios.</p><span class="tag">Aprobación obligatoria</span></button>
-   <article class="card"><div class="emoji">✍️</div><h3>Contenido</h3><p>Planificación y optimización de contenidos.</p><span class="tag">En planificación</span></article>
-   <article class="card"><div class="emoji">💻</div><h3>Desarrollo</h3><p>Mejoras técnicas, rendimiento y mantenimiento web.</p><span class="tag">En planificación</span></article>
-   <button class="card" data-open="marketing"><div class="emoji">📱</div><h3>Marketing</h3><p>Propuestas para TikTok e Instagram, análisis y revisión antes de publicar.</p><span class="tag">Bandeja de revisión</span></button>
-  </div>
- </section>
-
- <section id="seo" class="view">
-  <div class="section-head"><div><h2>Departamento SEO</h2><p>Auditorías y oportunidades detectadas por SEO Agent 2.0.</p></div></div>
-  <div class="two-col">
-   <div class="panel"><h3>Páginas con oportunidad</h3><div id="pages" class="empty">Esperando datos…</div></div>
-   <div class="panel"><h3>Consultas de búsqueda</h3><div id="queries" class="empty">Esperando datos…</div></div>
-  </div>
-  <div class="section-head"><div><h2>Informes SEO</h2><p>Documentación generada por el agente.</p></div></div>
-  <div class="panel"><div class="tabs" id="reportTabs"></div><div id="reportContent" class="empty">No hay informes cargados.</div></div>
- </section>
-
- <section id="analitica" class="view">
-  <div class="section-head"><div><h2>Departamento de Analítica</h2><p id="period">Rendimiento orgánico según Google Search Console.</p></div></div>
-  <div class="metrics">
-   <div class="metric"><span class="label">Clics</span><strong id="clicks">—</strong><small>Periodo actual</small></div>
-   <div class="metric"><span class="label">Impresiones</span><strong id="impressions">—</strong><small>Periodo actual</small></div>
-   <div class="metric"><span class="label">CTR</span><strong id="ctr">—</strong><small>Porcentaje de clics</small></div>
-   <div class="metric"><span class="label">Posición media</span><strong id="position">—</strong><small>Cuando esté disponible</small></div>
-  </div>
-  <div class="section-head"><div><h2>Informe de rendimiento</h2><p id="updated">Última actualización: pendiente</p></div></div>
-  <div class="panel"><div id="analyticsSummary" class="empty">Los datos se cargarán desde el informe del agente.</div></div>
- </section>
-
- <section id="marketing" class="view">
-  <div class="section-head"><div><h2>Departamento de Marketing</h2><p>Propuestas para TikTok e Instagram. Ningún contenido se publica desde esta pantalla.</p></div><button class="btn" id="refreshMarketing">↻ Actualizar propuestas</button></div>
-  <div class="metrics">
-   <div class="metric"><span class="label">Pendientes</span><strong id="mPending">—</strong><small>Esperando tu revisión</small></div>
-   <div class="metric"><span class="label">Aprobadas</span><strong id="mApproved">—</strong><small>Listas para siguiente fase</small></div>
-   <div class="metric"><span class="label">Rechazadas</span><strong id="mRejected">—</strong><small>No se publicarán</small></div>
-   <div class="metric"><span class="label">Estado del agente</span><strong style="font-size:17px">En preparación</strong><small>Generación automática aún no conectada</small></div>
-  </div>
-  <div class="section-head"><div><h2>Bandeja de propuestas</h2><p>Vista previa, plataforma, texto y motivo de la recomendación.</p></div></div>
-  <div id="marketingQueue" class="empty">Cargando propuestas…</div>
-  <div class="panel" style="margin-top:14px"><h3>Control de publicación</h3><p style="color:var(--muted);font-size:13px;line-height:1.55;margin:0">La aprobación en HQ solo marcará una propuesta como aprobada. No la publica ni la programa. La conexión segura para guardar aprobaciones y la generación automática de vídeos se instalarán en las siguientes fases.</p></div>
- </section>
-
- <section id="direccion" class="view">
-  <div class="section-head"><div><h2>Despacho de dirección</h2><p>Control de cambios y decisiones de AhorraFuel.</p></div></div>
-  <div class="panel office"><div><h3>Control de aprobaciones</h3><p>La publicación automática está desactivada. Los informes son de solo lectura y cualquier modificación de la web requiere tu aprobación.</p></div><span class="pill ok">Aprobación obligatoria</span></div>
-  <div class="section-head"><div><h2>Propuestas pendientes</h2><p>Cuando el agente genere propuestas, aparecerán aquí para que puedas revisarlas.</p></div></div>
-  <div id="proposals" class="empty">No hay propuestas pendientes en el informe actual.</div>
- </section>
- <div id="notice"></div>
-</main>
-<footer class="foot">AHORRAFUEL HQ · Oficina central · Datos sincronizados desde GitHub Actions</footer>
-
+<div class="sw"><div class="stage" id="st">
+ <canvas id="c" aria-label="Oficina isométrica de AhorraFuel con sus agentes"></canvas>
+ <div class="chat"><h2>CHAT DE LA OFICINA</h2><div id="log" aria-live="polite"></div><form id="f"><input id="q" placeholder="Pregunta: seo, marketing…" autocomplete="off" aria-label="Mensaje para los agentes"><button aria-label="Enviar">▶</button></form></div>
+ <div class="dash"><h2>TABLERO DE CONTROL</h2><div>AGENTES ACTIVOS: <strong id="dA">–</strong></div><div>PENDIENTES: <strong id="dP">–</strong></div><div>ESTADO: <strong id="dS">–</strong></div></div>
+</div></div>
+<p class="hint">Pulsa un agente para ver su trabajo. Nada se publica sin tu aprobación.</p>
+<aside class="dr" id="dr" aria-live="polite"></aside>
 <script>
 const $=id=>document.getElementById(id);
-let currentReports=[];
-function showView(name){
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===name));
- document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
- if(name==='marketing')loadMarketing();
- window.scrollTo({top:0,behavior:'smooth'});
-}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.open)));
-function numberFromCell(value){
- if(value===null||value===undefined)return null;
- let s=String(value).trim().replace(/%/g,'').replace(/\s/g,'');
- if(!s)return null;
- if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'').replace(',','.');
- else s=s.replace(',','.');
- const n=Number(s);return Number.isFinite(n)?n:null;
-}
-function fmt(n){return n===null||n===undefined||!Number.isFinite(Number(n))?'—':Number(n).toLocaleString('es-ES')}
-function safe(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function parseSummary(md){
- const out={};
- for(const line of String(md||'').split(/\r?\n/)){
-  const c=line.split('|').map(x=>x.trim()).filter(Boolean);if(c.length<3)continue;
-  const label=c[0].toLowerCase(),n=numberFromCell(c[1]);
-  if(label==='clics')out.clicks=n;
-  else if(label==='impresiones')out.impressions=n;
-  else if(label.includes('ctr')&&n!==null)out.ctr=n/100;
-  else if((label.includes('posición media')||label.includes('posicion media'))&&n!==null)out.averagePosition=n;
- }
- return out;
-}
-function getArray(data){
- if(Array.isArray(data))return data;
- if(!data||typeof data!=='object')return [];
- for(const v of Object.values(data))if(Array.isArray(v))return v;
- return [];
-}
-function val(obj,keys){
- if(!obj||typeof obj!=='object')return '';
- for(const key of keys){const k=Object.keys(obj).find(x=>x.toLowerCase()===key);if(k!==undefined)return obj[k]}
- for(const key of keys){const k=Object.keys(obj).find(x=>x.toLowerCase().includes(key));if(k!==undefined)return obj[k]}
- return '';
-}
-function table(items,kind){
- if(!items.length)return '<div class="empty">No hay elementos en este apartado.</div>';
- const rows=items.slice(0,20).map((o,i)=>{
-  const name=val(o,kind==='pages'?['url','page','pagina','title','path','name']:['query','consulta','keyword','term','name']);
-  return `<tr><td>${safe(name||`Elemento ${i+1}`)}</td><td>${safe(fmt(val(o,['impressions','impresiones'])))}</td><td>${safe(fmt(val(o,['clicks','clics'])))}</td><td>${safe(val(o,['position','posicion','score'])||'—')}</td></tr>`;
- }).join('');
- return `<div class="table-wrap"><table><thead><tr><th>${kind==='pages'?'Página':'Consulta'}</th><th>Impresiones</th><th>Clics</th><th>Posición / score</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-}
-function showReport(i){
- document.querySelectorAll('.tab').forEach((b,j)=>b.classList.toggle('active',i===j));
- const r=currentReports[i];$('reportContent').className='report';$('reportContent').textContent=r.content||JSON.stringify(r.data??r,null,2);
-}
-function renderReports(reports){
- currentReports=Array.isArray(reports)?reports:[];
- $('reportTabs').innerHTML='';
- if(!currentReports.length){$('reportContent').className='empty';$('reportContent').textContent='No hay informes disponibles.';return}
- currentReports.forEach((r,i)=>{const b=document.createElement('button');b.className='tab'+(i===0?' active':'');b.textContent=r.name||`Informe ${i+1}`;b.onclick=()=>showReport(i);$('reportTabs').appendChild(b)});
- showReport(0);
-}
-async function loadReport(){
- const btn=$('refresh');btn.disabled=true;btn.textContent='Actualizando…';$('notice').textContent='';
- try{
-  const res=await fetch('/api/seo-report',{cache:'no-store'});if(!res.ok)throw new Error('Respuesta '+res.status);
-  const data=await res.json();$('connection').textContent='SEO Agent conectado';$('connection').className='pill ok';
-  const md=data.reports?.find(r=>r.name==='informe-seo-v2.md')?.content||'';
-  const derived=parseSummary(md),summary={};
-  for(const k of ['clicks','impressions','ctr','averagePosition']){
-   const j=data.summary?.[k];summary[k]=j!==null&&j!==undefined&&Number.isFinite(Number(j))?Number(j):(derived[k]??null);
-  }
-  $('clicks').textContent=fmt(summary.clicks);$('impressions').textContent=fmt(summary.impressions);
-  $('ctr').textContent=summary.ctr==null?'—':(summary.ctr<=1?(summary.ctr*100).toLocaleString('es-ES',{maximumFractionDigits:2})+'%':summary.ctr.toLocaleString('es-ES')+'%');
-  $('position').textContent=fmt(summary.averagePosition);
-  const period=md.match(/Periodo actual:\s*([^\n]+)/i);if(period)$('period').textContent='Periodo actual: '+period[1];
-  $('updated').textContent='Última actualización: '+(data.lastUpdate?new Date(data.lastUpdate).toLocaleString('es-ES'):'sin fecha');
-  const pages=data.reports?.find(r=>r.name==='oportunidades-paginas.json');
-  const queries=data.reports?.find(r=>r.name==='consultas-oportunidad.json');
-  $('pages').innerHTML=table(getArray(pages?.data),'pages');
-  $('queries').innerHTML=table(getArray(queries?.data),'queries');
-  renderReports(data.reports||[]);
-  $('analyticsSummary').textContent=`En el periodo analizado se registraron ${fmt(summary.clicks)} clics y ${fmt(summary.impressions)} impresiones, con un CTR de ${summary.ctr==null?'no disponible':(summary.ctr*100).toLocaleString('es-ES',{maximumFractionDigits:2})+'%'}.`;
-  const proposals=Array.isArray(data.proposals)?data.proposals:[];
-  $('proposals').innerHTML=proposals.length?proposals.map(p=>`<div class="panel" style="margin-bottom:10px"><strong>${safe(p.title||p.name||'Propuesta SEO')}</strong><p>${safe(p.description||p.summary||'Revisar propuesta antes de aprobar.')}</p></div>`).join(''):'<div class="empty">No hay propuestas pendientes en el informe actual.</div>';
-  if(data.approvals?.automaticPublishing===false)$('notice').textContent='Seguridad activa: el agente no publica cambios automáticamente.';
- }catch(e){$('connection').textContent='No se pudo conectar';$('connection').className='pill warn';$('notice').textContent='Error cargando el informe: '+e.message}
- finally{btn.disabled=false;btn.textContent='↻ Actualizar datos'}
-}
-async function loadMarketing(){
- const box=$('marketingQueue'); if(!box)return;
- box.className='empty'; box.textContent='Consultando la bandeja de Marketing…';
- try{
-  const res=await fetch('/api/marketing-queue',{cache:'no-store'});
-  if(!res.ok)throw new Error('Respuesta '+res.status);
-  const data=await res.json(); const items=Array.isArray(data.proposals)?data.proposals:[];
-  const count=k=>items.filter(x=>(x.status||'pending')===k).length;
-  $('mPending').textContent=fmt(count('pending'));$('mApproved').textContent=fmt(count('approved'));$('mRejected').textContent=fmt(count('rejected'));
-  if(!items.length){box.className='empty';box.textContent='Todavía no hay propuestas. La bandeja está preparada, pero el agente generador aún no está conectado. No se han creado publicaciones ficticias.';return;}
-  box.className='';
-  box.innerHTML=items.map((p,i)=>{
-   const status=p.status||'pending'; const media=p.mediaUrl?(/\.(mp4|mov|webm)(\?|$)/i.test(p.mediaUrl)?`<video controls playsinline style="width:100%;max-height:420px;border-radius:12px;background:#000" src="${safe(p.mediaUrl)}"></video>`:`<img alt="Vista previa de ${safe(p.title||'propuesta')}" src="${safe(p.mediaUrl)}" style="width:100%;max-height:420px;object-fit:contain;border-radius:12px;background:#000">`):'<div class="empty">Sin archivo multimedia adjunto.</div>';
-   const tags=Array.isArray(p.hashtags)?p.hashtags.join(' '):(p.hashtags||'');
-   return `<article class="panel" style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><div><span class="pill">${safe(p.platform||'Red social')}</span> <span class="pill">${safe(p.format||'Contenido')}</span></div><span class="pill ${status==='approved'?'ok':status==='pending'?'warn':''}">${safe(status==='pending'?'Pendiente':status==='approved'?'Aprobada':status==='rejected'?'Rechazada':status)}</span></div><h3 style="margin-top:13px">${safe(p.title||'Propuesta de Marketing')}</h3><p style="color:var(--muted);font-size:12px">${safe(p.city||'Ciudad por determinar')} · ${safe(p.createdAt||'')}</p>${media}<p style="line-height:1.55;color:#dce9df;white-space:pre-wrap">${safe(p.caption||p.text||'')}</p>${tags?`<p style="color:var(--green);font-size:12px">${safe(tags)}</p>`:''}${p.reason?`<div class="empty"><strong>Por qué se propone:</strong> ${safe(p.reason)}</div>`:''}</article>`;
-  }).join('');
- }catch(e){box.className='empty';box.textContent='No se pudo cargar Marketing: '+e.message+'. Comprueba que /api/marketing-queue está instalado.'}
-}
-$('refreshMarketing')?.addEventListener('click',loadMarketing);
-$('refresh').addEventListener('click',loadReport);loadReport();
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null||isNaN(n)?'—':Number(n).toLocaleString('es-ES');
+/* ---------- Escena isométrica (alta resolución) ---------- */
+const W=500,H=372,OX=250,OY=124,N=14,SC=devicePixelRatio>=2?4:3,cv=$('c'),x=cv.getContext('2d');cv.width=W*SC;cv.height=H*SC;
+const P=(a,b,z=0)=>[OX+(a-b)*16,OY+(a+b)*8-z];
+const path=pts=>{x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath()};
+function poly(pts,f,s='rgba(0,0,0,.3)',g){path(pts);x.fillStyle=f;x.fill();
+ if(g){const ys=pts.map(p=>p[1]),gr=x.createLinearGradient(0,Math.min(...ys),0,Math.max(...ys));gr.addColorStop(0,'rgba(255,255,255,'+g+')');gr.addColorStop(1,'rgba(0,0,0,'+g+')');x.fillStyle=gr;x.fill()}
+ if(s){x.strokeStyle=s;x.lineWidth=.5;x.lineJoin='round';x.stroke()}}
+function shade(pts,b,a){path(pts);x.save();x.shadowColor='rgba(0,0,0,'+a+')';x.shadowBlur=b*SC;x.fillStyle='rgba(0,0,0,'+a+')';x.fill();x.restore()}
+const rr=(a,b,w,h,r,f)=>{x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h);x.fillStyle=f;x.fill()};
+const dot=(a,b,r,f)=>{x.beginPath();x.arc(a,b,r,0,7);x.fillStyle=f;x.fill()};
+function box(a,b,w,d,h,z,c){const t=z+h;
+ if(!z)shade([P(a+.1,b+.1),P(a+w+.4,b+.1),P(a+w+.4,b+d+.4),P(a+.1,b+d+.4)],5,.24);
+ poly([P(a,b,t),P(a+w,b,t),P(a+w,b+d,t),P(a,b+d,t)],c[0],'rgba(0,0,0,.22)',.1);
+ poly([P(a,b+d,t),P(a+w,b+d,t),P(a+w,b+d,z),P(a,b+d,z)],c[1],'rgba(0,0,0,.22)',.14);
+ poly([P(a+w,b,t),P(a+w,b+d,t),P(a+w,b+d,z),P(a+w,b,z)],c[2],'rgba(0,0,0,.22)',.14);
+ x.strokeStyle='rgba(255,255,255,.35)';x.lineWidth=.6;x.beginPath();x.moveTo(...P(a,b+d,t));x.lineTo(...P(a+w,b+d,t));x.lineTo(...P(a+w,b,t));x.stroke()}
+const qL=(a0,a1,b,z0,z1,f)=>poly([P(a0,b,z1),P(a1,b,z1),P(a1,b,z0),P(a0,b,z0)],f,null);
+const qR=(b0,b1,a,z0,z1,f)=>poly([P(a,b0,z1),P(a,b1,z1),P(a,b1,z0),P(a,b0,z0)],f,null);
+const WOOD=['#e6ab65','#b56f33','#935427'],DWOOD=['#a8683f','#7d4727','#643720'],GR=['#b3bcc6','#808b97','#69737d'],NV=['#4565a8','#314b82','#263a66'],DK=['#2c313b','#1d2129','#161a20'],BLK=['#3d424e','#2c3039','#22252c'],CH2=['#94603f','#714629','#5a3722'],WB=['#ececec','#f7f7f4','#cdcdc8'];
+function person(gx,gy,o,z=0){const[px,py]=P(gx,gy,z),[sx,sy]=P(gx,gy),skin=o.skin||'#e8c39e';
+ x.save();x.shadowColor='rgba(0,0,0,.4)';x.shadowBlur=4*SC;x.fillStyle='rgba(0,0,0,.3)';x.beginPath();x.ellipse(sx,sy,6,2.8,0,0,7);x.fill();x.restore();
+ if(o.sit){const b=o.type?Math.round(Math.sin(o.t/130+(o.k||0)))&1:0;
+  rr(px-4.5,py-12.5,9,8.5,2.6,o.suit);rr(px,py-12.5,4.5,8.5,2,'rgba(0,0,0,.22)');rr(px-1.2,py-13.5,2.4,2,.8,skin);
+  x.beginPath();x.ellipse(px,py-16.5,3.4,3.7,0,0,7);x.fillStyle=o.hair;x.fill();
+  x.beginPath();x.ellipse(px-1,py-18,1.6,1.1,0,0,7);x.fillStyle='rgba(255,255,255,.14)';x.fill();
+  rr(px-6.4,py-10-b,2.2,5,1.1,o.suit);rr(px+4.2,py-10+b,2.2,5,1.1,o.suit);dot(px-5.3,py-5-b,1.1,skin);dot(px+5.3,py-5+b,1.1,skin)}
+ else{const w=o.walk?Math.sin(o.t/150):0;
+  rr(px-3.2,py-7,2.5,6.6-(w>0?.8:0),.8,'#1c2030');rr(px+.7,py-7,2.5,6.6-(w<0?.8:0),.8,'#1c2030');
+  rr(px-3.6,py-1.3,3.2,1.6,.8,'#0e0f14');rr(px+.4,py-1.3,3.2,1.6,.8,'#0e0f14');
+  rr(px-4.6,py-14.5,9.2,8.6,2.6,o.suit);rr(px,py-14.5,4.6,8.6,2,'rgba(0,0,0,.22)');
+  poly([[px-1.6,py-14.5],[px+1.6,py-14.5],[px,py-10]],'#f4f4f2',null);rr(px-.4,py-13,.8,4,.3,'#c0392b');
+  rr(px-6.2,py-14+w*1.2,2.1,7,1,o.suit);rr(px+4.1,py-14-w*1.2,2.1,7,1,o.suit);dot(px-5.1,py-6.8+w*1.2,1.1,skin);dot(px+5.1,py-6.8-w*1.2,1.1,skin);
+  rr(px-1.2,py-15.8,2.4,1.9,.6,skin);x.beginPath();x.ellipse(px,py-18.4,3.2,3.5,0,0,7);x.fillStyle=skin;x.fill();
+  x.beginPath();x.ellipse(px,py-19.2,3.4,2.6,0,Math.PI,0);x.fillStyle=o.hair;x.fill();dot(px-1.2,py-18.1,.45,'#1b1b1b');dot(px+1.2,py-18.1,.45,'#1b1b1b')}}
+const A=[
+ {id:'seo',n:'AGENTE SEO',k:'ws',gx:2.5,gy:1.8,hair:'#2b1d14',suit:'#2e3b55',mon:2},
+ {id:'ana',n:'ANALÍTICA',k:'ws',gx:7.2,gy:1.8,hair:'#6b3a1e',suit:'#3b3b4a',mon:2},
+ {id:'dev',n:'DESARROLLO',k:'ws',gx:2.5,gy:5.6,hair:'#111',suit:'#26303f',mon:3},
+ {id:'con',n:'CONTENIDO',k:'ws',gx:7.2,gy:5.6,hair:'#a0522d',suit:'#4a3a3a',mon:2},
+ {id:'mkt',n:'MARKETING',k:'wb',gx:11.2,gy:0.3,hair:'#5a2d14',suit:'#2a2a33',skin:'#a86b45'},
+ {id:'dir',n:'DIRECCIÓN',k:'dir'},{id:'ops',n:'COORDINADOR',k:'walk'}];
+const WP=[[5.9,4.4],[12.2,4.4],[12.2,12.4],[5.9,12.4]],SG=WP.map((p,i)=>{const q=WP[(i+1)%4];return Math.hypot(q[0]-p[0],q[1]-p[1])}),TL=SG.reduce((s,v)=>s+v,0);
+function walkPos(t){let d=(t/1000*1.1)%TL;for(let i=0;i<4;i++){if(d<SG[i]){const p=WP[i],q=WP[(i+1)%4],u=d/SG[i];return[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u]}d-=SG[i]}return WP[0]}
+function win(pts,m1,m2){const y0=Math.min(...pts.map(p=>p[1])),gr=x.createLinearGradient(0,y0,0,y0+22);gr.addColorStop(0,'#d9f2ff');gr.addColorStop(1,'#8fc9e6');poly(pts,gr,'#f1f7f5');x.strokeStyle='#f1f7f5';x.lineWidth=.8;x.beginPath();x.moveTo(...m1);x.lineTo(...m2);x.stroke()}
+function beam(pts,y0,y1){const gr=x.createLinearGradient(0,y0,0,y1);gr.addColorStop(0,'rgba(255,248,220,.24)');gr.addColorStop(1,'rgba(255,248,220,0)');poly(pts,gr,null)}
+function floorWalls(){
+ for(let a=0;a<N;a++)for(let b=0;b<N;b++)poly([P(a,b),P(a+1,b),P(a+1,b+1),P(a,b+1)],(a+b)%2?'#cfc8b4':'#ddd6c3','rgba(0,0,0,.06)');
+ x.save();path([P(0,0),P(N,0),P(N,N),P(0,N)]);x.clip();{const[cx,cy]=P(7,6),gr=x.createRadialGradient(cx,cy,10,cx,cy,240);gr.addColorStop(0,'rgba(255,240,200,.3)');gr.addColorStop(1,'rgba(10,20,40,.34)');x.fillStyle=gr;x.fillRect(0,0,W,H)}x.restore();
+ poly([P(0,0),P(0,N),P(0,N,38),P(0,0,38)],'#6fa89f','rgba(0,0,0,.3)',.16);poly([P(0,0),P(N,0),P(N,0,38),P(0,0,38)],'#93c4ba','rgba(0,0,0,.3)',.16);
+ [[4,6.2],[9,11]].forEach(([a,b])=>win([P(a,0,33),P(b,0,33),P(b,0,18),P(a,0,18)],P((a+b)/2,0,33),P((a+b)/2,0,18)));
+ [[1,3],[8,10.2]].forEach(([a,b])=>win([P(0,a,33),P(0,b,33),P(0,b,18),P(0,a,18)],P(0,(a+b)/2,33),P(0,(a+b)/2,18)));
+ qL(0,N,0,0,2.5,'#5d8c84');qR(0,N,0,0,2.5,'#4f7a72');qL(6.6,8.4,0,21,31,'#1f6b43');
+ x.save();x.transform(1,.5,0,1,...P(6.9,0,31));x.fillStyle='#c8ffd9';x.font='bold 7px system-ui,sans-serif';x.fillText('AF HQ',1,8);x.restore();
+ {const[cx,cy]=P(12.2,0,28);dot(cx,cy,5,'#f4f4f0');x.strokeStyle='#333';x.lineWidth=.6;x.beginPath();x.arc(cx,cy,5,0,7);x.moveTo(cx,cy);x.lineTo(cx,cy-3);x.moveTo(cx,cy);x.lineTo(cx+2,cy);x.stroke()}
+ [[5.4,3.9,12.7,4.9],[5.4,3.9,6.4,13],[11.7,3.9,12.7,13],[5.4,11.9,12.7,12.9]].forEach(([a,b,c,d])=>poly([P(a,b),P(c,b),P(c,d),P(a,d)],'#5b6e90',null));
+ poly([P(.5,9),P(5,9),P(5,13.5),P(.5,13.5)],'#3f4a7c','#2d3560');poly([P(.8,9.3),P(4.7,9.3),P(4.7,13.2),P(.8,13.2)],'rgba(0,0,0,0)','rgba(225,205,130,.6)');
+ [[4,6.2],[9,11]].forEach(([a,b])=>beam([P(a,0),P(b,0),P(b+3,5),P(a+3,5)],P(a,0)[1],P(a+3,5)[1]));
+ [[1,3],[8,10.2]].forEach(([a,b])=>beam([P(0,a),P(0,b),P(5,b+2),P(5,a+2)],P(0,a)[1],P(5,a+2)[1]))}
+function ws(a,t){const g=a.gx,h=a.gy,on=a.st==='work'||a.st==='wait',C=['#6bff9e','#7fd4ff','#ffd479'];
+ box(g,h,2,1,9,0,WOOD);
+ if(on)poly([P(g+.2,h+.3,9),P(g+1.8,h+.3,9),P(g+1.8,h+.95,9),P(g+.2,h+.95,9)],'rgba(112,255,160,.14)',null);
+ poly([P(g+.7,h+.55,9),P(g+1.3,h+.55,9),P(g+1.3,h+.85,9),P(g+.7,h+.85,9)],'#2d3340',null);box(g+1.6,h+.55,.16,.16,2.2,9,['#f6f6f6','#d9d9d9','#bbb']);
+ (a.mon===3?[[.08,.6],[.7,.6],[1.32,.6]]:[[.15,.75],[1.1,.75]]).forEach(([o,w],i)=>{
+  box(g+o,h+.1,w,.12,7,9,DK);const y0=P(g+o,h+.22,15.5)[1],gr=x.createLinearGradient(0,y0,0,y0+7);gr.addColorStop(0,on?'#17573d':'#232d38');gr.addColorStop(1,on?'#0a2418':'#151b22');
+  if(on){x.save();x.shadowColor='rgba(90,255,170,.9)';x.shadowBlur=6*SC}qL(g+o+.04,g+o+w-.04,h+.22,10.5,15.5,gr);if(on)x.restore();
+  for(let k=0;k<4;k++){const f=on?.3+.6*(Math.sin(t/500+k*2+i*3)*.5+.5):.3,id=(k%2)*.08;qL(g+o+.08+id,g+o+.08+id+(w-.2)*f,h+.22,11+k*1.15,11.6+k*1.15,on?C[(k+i)%3]:'#3b4a58')}})}
+function draw(t){x.setTransform(SC,0,0,SC,0,0);x.clearRect(0,0,W,H);floorWalls();
+ const L=[],bx=(a,b,w,d,h,z,c)=>L.push([a+w/2+b+d/2,()=>box(a,b,w,d,h,z,c)]);
+ const cab=(a,b,w,d,h,side)=>L.push([a+w/2+b+d/2,()=>{box(a,b,w,d,h,0,GR);for(let k=0;k<3;k++){const z=h*k/3+1;side?qR(b+.08,b+d-.08,a+w,z,z+h/3-2,'#8e99a4'):qL(a+.08,a+w-.08,b+d,z,z+h/3-2,'#8e99a4');side?qR(b+d/2-.12,b+d/2+.12,a+w,z+h/6-.5,z+h/6+.3,'#4d5660'):qL(a+w/2-.12,a+w/2+.12,b+d,z+h/6-.5,z+h/6+.3,'#4d5660')}}]);
+ cab(.3,.1,1,.8,22,0);cab(1.4,.1,1,.8,18,0);cab(.1,4.2,.8,1.2,18,1);cab(.1,5.5,.8,1.2,18,1);
+ bx(9.2,.3,.9,.7,9,0,WOOD);L.push([10.4,()=>{box(9.35,.4,.5,.4,8,9,GR);qL(9.4,9.8,.8,13,14,'#ff6b5e')}]);
+ [[13.2,.9],[.5,8]].forEach(([a,b])=>L.push([a+b+.4,()=>{box(a,b,.5,.5,5,0,CH2);const[px,py]=P(a+.25,b+.25,5);[[-3,-6,4.4],[3,-6,4.4],[0,-10,5],[-4,-11,3.6],[4,-11,3.6]].forEach(([dx,dy,r])=>{const gr=x.createRadialGradient(px+dx-1,py+dy-1,1,px+dx,py+dy,r);gr.addColorStop(0,'#86dd91');gr.addColorStop(1,'#2f6a3d');dot(px+dx,py+dy,r,gr)})}]));
+ bx(1.5,12,.6,.6,5,0,CH2);bx(3,12,.6,.6,5,0,CH2);bx(2.1,9.1,.8,.7,7,0,BLK);
+ L.push([12.5,()=>person(2.5,9.95,{hair:'#1b130e',suit:'#27324a',skin:'#8d5a3b',t})]);
+ bx(1.2,10.2,2.6,1.1,9,0,DWOOD);L.push([13.4,()=>{box(2.1,10.5,.7,.4,1.5,9,DK);qL(2.1,2.8,10.9,10.5,13.5,'#6bff9e')}]);
+ A.forEach(a=>{const on=a.st==='work'||a.st==='wait';
+  if(a.k==='ws'){L.push([a.gx+a.gy+1.5,()=>ws(a,t)]);
+   L.push([a.gx+a.gy+2.45,()=>{const g=a.gx,h=a.gy;box(g+.65,h+1.2,.7,.7,4,0,NV);person(g+.9,h+1.55,{sit:1,hair:a.hair,suit:a.suit,t,type:on,k:g},5);box(g+.65,h+1.9,.7,.12,10,0,NV)}])}
+  if(a.k==='wb'){L.push([a.gx+a.gy+1.1,()=>{const g=a.gx,h=a.gy;box(g,h,2,.15,20,0,WB);
+    [[.2,.5,11,14,'#f2d95c'],[.7,1,9,12,'#7fd68a'],[1.2,1.5,12,15,'#f08aa5'],[.3,1.6,17,17.8,'#5a7bd8']].forEach(([p,q,z0,z1,c])=>qL(g+p,g+q,h+.15,z0,z1,c))}]);
+   L.push([a.gx+a.gy+2.4,()=>person(a.gx+1,a.gy+1.4,{hair:a.hair,suit:a.suit,skin:a.skin,t})])}
+  if(a.k==='walk'){const[wx,wy]=walkPos(t);L.push([wx+wy,()=>person(wx,wy,{hair:'#3b2a1a',suit:'#3f4a42',t,walk:1})]);setPos(a,P(wx,wy,0))}});
+ L.sort((p,q)=>p[0]-q[0]).forEach(e=>e[1]())}
+/* ---------- Etiquetas y estado ---------- */
+const setPos=(a,p)=>{a.el.style.left=p[0]/W*100+'%';a.el.style.top=p[1]/H*100+'%'};
+A.forEach(a=>{const b=document.createElement('button');b.className='lb m';b.innerHTML='<b>'+a.n+'</b><i></i>';b.onclick=()=>openD(a.id);$('st').appendChild(b);a.el=b;a.st='load';
+ if(a.k==='ws')setPos(a,P(a.gx+1,a.gy+1.4,32));if(a.k==='wb')setPos(a,P(12.2,1.6,42));if(a.k==='dir')setPos(a,P(2.5,9.9,36))});
+const TXT={load:['CONECTANDO','m'],work:['TRABAJANDO','g'],wait:['ESPERANDO APROBACIÓN','r'],idle:['EN PLANIFICACIÓN','m'],off:['SIN CONEXIÓN','a']};
+/* ---------- Datos reales (mismas APIs que antes) ---------- */
+const D={seo:null,mkt:null,ok:{seo:false,mkt:false}};
+const md=()=>D.seo?.reports?.find(r=>r.name==='informe-seo-v2.md')?.content||'';
+const rep=n=>D.seo?.reports?.find(r=>r.name===n);
+const arr=d=>Array.isArray(d)?d:d&&typeof d==='object'?Object.values(d).find(Array.isArray)||[]:[];
+const val=(o,ks)=>{if(!o)return'';for(const k of ks){const f=Object.keys(o).find(y=>y.toLowerCase().includes(k));if(f)return o[f]}return''};
+const num=s=>{s=String(s).trim();if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');return Number(s.replace(',','.'))};
+function row(l){const m=md().match(new RegExp('\\|\\s*'+l+'\\s*\\|\\s*([\\d.,]+)%?\\s*\\|\\s*([\\d.,]+)%?'));return m?[num(m[1]),num(m[2])]:[null,null]}
+const props=()=>D.mkt?.proposals||[],ofSt=k=>props().filter(p=>(p.status||'pending')===k);
+function S(id){
+ const[cl,cl0]=row('Clics'),[im,im0]=row('Impresiones'),[ct]=row('CTR[^|]*?'),pages=arr(rep('oportunidades-paginas.json')?.data),qs=arr(rep('consultas-oportunidad.json')?.data);
+ const nP=num((md().match(/Páginas HTML analizadas:\s*(\d+)/)||[])[1]),when=D.seo?.lastUpdate?new Date(D.seo.lastUpdate).toLocaleDateString('es-ES'):'sin fecha';
+ const nm=(o,ks)=>String(val(o,ks)||'—'),pend=ofSt('pending'),pt=p=>`${p.platform||'Red'}: ${p.title||'Propuesta'}`;
+ const no=ok=>ok?'':'Sin conexión con los datos. Comprueba GITHUB_TOKEN y las rutas /api en Vercel.';
+ return{
+  seo:{m:[['Páginas',fmt(nP)],['Con oportunidad',fmt(pages.length)],['Consultas',fmt(qs.length)]],i:pages.slice(0,5).map(o=>nm(o,['url','page','pagina','title','path'])),
+   r:no(D.ok.seo)||`Informe del ${when}: ${fmt(nP)} páginas analizadas, ${pages.length} con oportunidad y ${qs.length} consultas por trabajar.`,l:'seo'},
+  ana:{m:[['Clics',fmt(cl)],['Impresiones',fmt(im)],['CTR',ct==null?'—':fmt(ct)+' %']],i:qs.slice(0,5).map(o=>nm(o,['query','consulta','keyword'])),
+   r:no(D.ok.seo)||(cl==null?'Aún no hay datos de Search Console.':`Clics: ${fmt(cl)} (antes ${fmt(cl0)}). Impresiones: ${fmt(im)} (antes ${fmt(im0)}). CTR: ${fmt(ct)} %.`),l:'analitica'},
+  mkt:{m:[['Pendientes',ofSt('pending').length],['Aprobadas',ofSt('approved').length],['Rechazadas',ofSt('rejected').length]],i:pend.map(pt),
+   r:no(D.ok.mkt)||(pend.length?`Tengo ${pend.length} propuesta(s) esperando tu aprobación: ${pend.map(pt).join('; ')}.`:'No hay propuestas pendientes.'),l:'marketing'},
+  dev:{m:[],i:[],r:'Departamento en planificación: todavía no tengo tareas asignadas.'},
+  con:{m:[],i:[],r:'Departamento en planificación: todavía no tengo tareas asignadas.'},
+  dir:{m:[['Por aprobar',pend.length],['Aprobadas',ofSt('approved').length],['Rechazadas',ofSt('rejected').length]],i:pend.map(pt),r:'La publicación automática está desactivada. Nada sale sin tu aprobación.',l:'direccion'},
+  ops:{m:[],i:[],r:`${actives()} agentes activos y ${pend.length} propuesta(s) pendientes de tu aprobación. Último informe SEO: ${when}.`,l:''}}[id]}
+const actives=()=>A.filter(a=>a.id!=='dir'&&(a.st==='work'||a.st==='wait')).length;
+function paint(){
+ A.forEach(a=>{if(a.id==='dir'){a.el.className='lb';a.el.lastChild.hidden=true;return}
+  let[t,c]=TXT[a.st];if(a.id==='ops'&&a.st==='work')t='COORDINANDO';a.el.className='lb '+c+(a.id==='ops'?' lo':'');a.el.lastChild.textContent=t});
+ const ok=D.ok.seo||D.ok.mkt,loading=A[0].st==='load';
+ $('dA').textContent=loading?'–':actives();$('dP').textContent=loading?'–':ofSt('pending').length;
+ $('dS').textContent=loading?'…':ok?'OPERATIVO':'SIN CONEXIÓN';
+ $('conn').textContent=D.ok.seo&&D.ok.mkt?'Agentes conectados':ok?'Conexión parcial':loading?'Conectando…':'Sin conexión';
+ $('conn').className='pill '+(D.ok.seo&&D.ok.mkt?'ok':'warn')}
+function derive(){
+ const ok=D.ok,pend=ofSt('pending').length,any=ok.seo||ok.mkt,m={seo:ok.seo?'work':'off',ana:ok.seo?'work':'off',mkt:ok.mkt?(pend?'wait':'work'):'off',dev:'idle',con:'idle',dir:'work',ops:any?'work':'off'};
+ A.forEach(a=>a.st=m[a.id]);paint()}
+async function get(u){const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw new Error(r.status);return r.json()}
+async function load(first){
+ $('rf').disabled=true;
+ try{D.seo=await get('/api/seo-report');D.ok.seo=true}catch(e){D.ok.seo=false}
+ try{D.mkt=await get('/api/marketing-queue');D.ok.mkt=true}catch(e){D.ok.mkt=false}
+ derive();$('rf').disabled=false;say('Coordinador',S('ops').r);if(!first&&$('dr').classList.contains('on'))openD($('dr').dataset.id,1)}
+/* ---------- Chat y panel lateral ---------- */
+const hist=[];
+function say(who,t){hist.push([who,t]);if(hist.length>6)hist.shift();const l=$('log');l.innerHTML='';hist.forEach(([w,s])=>{const d=document.createElement('div'),b=document.createElement('b');b.textContent=w+': ';d.append(b,s);l.append(d)});l.scrollTop=l.scrollHeight}
+const KEY={seo:/seo|posici/i,ana:/anal|clic|tr[aá]fico/i,dev:/desarr|dev|web/i,con:/conten|blog/i,mkt:/market|tiktok|insta|v[ií]deo/i,dir:/direcc|aprob/i};
+function ask(id){const a=A.find(z=>z.id===id);say('Director',`${a.n.toLowerCase()}, ¿cómo va?`);say(a.n,S(id).r)}
+$('f').onsubmit=e=>{e.preventDefault();const q=$('q').value.trim();if(!q)return;$('q').value='';say('Director',q);
+ const id=Object.keys(KEY).find(k=>KEY[k].test(q))||'ops';say(A.find(a=>a.id===id).n,S(id).r)};
+function openD(id,quiet){const a=A.find(z=>z.id===id),s=S(id),d=$('dr');d.dataset.id=id;if(!quiet)ask(id);
+ const[t,c]=a.id==='dir'?['Despacho del director']:[TXT[a.st][0]];
+ d.innerHTML=`<button class="btn alt x" id="cl" aria-label="Cerrar">✕</button><h2>${safe(a.n)}</h2><span class="pill ${a.st==='work'?'ok':'warn'}">${safe(t)}</span><p>${safe(s.r)}</p>`
+  +(s.m.length?`<div class="ms">${s.m.map(([l,v])=>`<div><span>${safe(l)}</span><strong>${safe(v)}</strong></div>`).join('')}</div>`:'')
+  +(s.i.length?`<h3>${id==='mkt'||id==='dir'?'Propuestas por revisar':id==='ana'?'Consultas con oportunidad':'Páginas con oportunidad'}</h3><ul>${s.i.map(i=>`<li>${safe(i)}</li>`).join('')}</ul>`:'')
+  +(s.l?`<a class="btn" href="panel.html#${s.l}">Abrir en el panel detallado</a>`:'');
+ d.classList.add('on');$('cl').onclick=()=>d.classList.remove('on')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('dr').classList.remove('on')});
+$('rf').onclick=()=>load();
+/* ---------- Arranque ---------- */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let last=0;
+function loop(t){if(t-last>90){last=t;draw(t)}requestAnimationFrame(loop)}
+paint();say('Sistema','Conectando con los agentes…');draw(0);
+if(!still)requestAnimationFrame(loop);else setInterval(()=>draw(0),2000);
+load(1);setInterval(()=>load(),300000);
 </script>
 </body>
 </html>
